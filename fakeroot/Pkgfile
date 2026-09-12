@@ -4,19 +4,21 @@
 name=fakeroot
 version=1.38.1
 release=1
-source="https://deb.debian.org/debian/pool/main/f/$name/${name}_$version.orig.tar.gz
+source="https://salsa.debian.org/clint/fakeroot/-/archive/upstream/1.38.1/fakeroot-upstream-1.38.1.tar.gz
 	manpages.patch"
 
 build() {
-	patch -d $name-$version -p1 -i $SRC/manpages.patch
+	_srcname=$name-upstream-$version
+
+	patch -d $_srcname -p1 -i $SRC/manpages.patch
 
 	# Disable docs
-	sed -i '/^SUBDIRS/d' $name-$version/doc/Makefile.am
+	sed -i '/^SUBDIRS/d' $_srcname/doc/Makefile.am
 
 	mkdir build; cd build
 
-	autoreconf -fiv ../$name-$version
-	../$name-$version/configure \
+	autoreconf -fiv ../$_srcname
+	../$_srcname/configure \
 		--prefix=/usr \
 
 	make V=1
