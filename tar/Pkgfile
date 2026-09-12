@@ -5,7 +5,7 @@
 name=tar
 version=1.35
 release=2
-source="https://ftpmirror.gnu.org/gnu/tar/tar-$version.tar.xz
+source="https://ftp.gnu.org/gnu/tar/tar-$version.tar.xz
 	tar-1.35-acl-2.4.0.patch"
 
 build() {

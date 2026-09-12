@@ -4,7 +4,7 @@
 name=which
 version=2.25
 release=1
-source=https://ftpmirror.gnu.org/gnu/which/which-$version.tar.gz
+source=https://ftp.gnu.org/gnu/which/which-$version.tar.gz
 
 build() {
 	mkdir build; cd build

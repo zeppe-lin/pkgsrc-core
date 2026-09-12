@@ -5,7 +5,7 @@
 name=sed
 version=4.10
 release=1
-source=https://ftpmirror.gnu.org/gnu/sed/sed-$version.tar.xz
+source=https://ftp.gnu.org/gnu/sed/sed-$version.tar.xz
 
 build() {
 	mkdir build; cd build

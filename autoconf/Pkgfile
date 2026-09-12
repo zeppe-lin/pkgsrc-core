@@ -4,7 +4,7 @@
 name=autoconf
 version=2.73
 release=1
-source=https://ftpmirror.gnu.org/gnu/$name/$name-$version.tar.xz
+source=https://ftp.gnu.org/gnu/$name/$name-$version.tar.xz
 
 build() {
 	mkdir build; cd build

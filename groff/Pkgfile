@@ -4,7 +4,7 @@
 name=groff
 version=1.24.1
 release=1
-source=https://ftpmirror.gnu.org/gnu/groff/groff-$version.tar.gz
+source=https://ftp.gnu.org/gnu/groff/groff-$version.tar.gz
 
 build() {
 	mkdir build; cd build
