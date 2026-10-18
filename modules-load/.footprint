@@ -1,3 +1,7 @@
+drwxr-xr-x	root/root	etc/
+drwxr-xr-x	root/root	etc/modules-load.d/
+drwxr-xr-x	root/root	lib/
+drwxr-xr-x	root/root	lib/modules-load.d/
 drwxr-xr-x	root/root	sbin/
 -rwxr-xr-x	root/root	sbin/modules-load
 drwxr-xr-x	root/root	usr/

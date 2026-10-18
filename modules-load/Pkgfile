@@ -4,10 +4,12 @@
 
 name=modules-load
 version=0.3-0b18510
-release=1
+release=2
 source=https://github.com/zeppe-lin/$name/archive/${version#*-}/$name-$version.tar.gz
 build() {
 	make -C $name-* PREFIX=/ MANPREFIX=/usr/share/man \
 		BASHCOMPDIR=/usr/share/bash-completion/completions \
 		DESTDIR=$PKG install
+
+	mkdir -p $PKG/lib/modules-load.d $PKG/etc/modules-load.d
 }
