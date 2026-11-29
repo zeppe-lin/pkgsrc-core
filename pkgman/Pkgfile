@@ -1,17 +1,33 @@
 # Description: Unified interface for package management
 # URL:         https://github.com/zeppe-lin/pkgman
-# Depends on:  scdoc
+# Depends on:  libpkgcore scdoc
 
 name=pkgman
-version=6.2-5b6126c
+version=6.3-c60a666
 release=1
 source="https://github.com/zeppe-lin/$name/archive/${version#*-}/$name-$version.tar.gz
 	pkgman.conf"
 
 build() {
-	# Pick up system flags
-	sed -ri '/^(CXX|LD)FLAGS/s/ = /+=/g' $name-*/config.mk
+	# Disable tests
+	sed -i "/^subdir('test')/d" $name-*/meson.build
 
-	make -C $name-* LDFLAGS="-static -lstdc++fs" DESTDIR=$PKG install
+	meson setup build $name-* \
+		--prefix=/usr \
+		--sysconfdir=/etc \
+		--sharedstatedir=/var/lib \
+		--bindir=bin \
+		--sbindir=sbin \
+		--buildtype=plain \
+		--wrap-mode=nodownload \
+		-D b_ndebug=true \
+		-D link_mode=static \
+		-D manpages=true \
+		-D bashcomp=true \
+		-D vimfiles=true \
+
+	ninja -C build -j ${JOBS:-1} -v
+	DESTDIR=$PKG ninja -C build install
+
 	install -m 0644 -Dt $PKG/etc $SRC/pkgman.conf
 }
