@@ -3,7 +3,7 @@
 # Depends on:  scdoc
 
 name=rejmerge
-version=5.47.1-15b7dd0
+version=5.48.0-370ca19
 release=1
 source="https://github.com/zeppe-lin/$name/archive/${version#*-}/$name-$version.tar.gz
 	rejmerge.conf
@@ -13,6 +13,19 @@ build() {
 	# Optimization fix: https://github.com/zeppe-lin/rejmerge/issues/8
 	patch -d $name-* -Np1 -i $SRC/gnufind.patch
 
-	make -C $name-* DESTDIR=$PKG install
+	meson setup build $name-* \
+		--prefix=/usr \
+		--sysconfdir=/etc \
+		--sharedstatedir=/var/lib \
+		--sbindir=sbin \
+		--buildtype=plain \
+		--wrap-mode=nofallback \
+		-D manpages=true \
+		-D tests=disabled \
+		-D bashcomp=true
+
+	ninja -C build -j ${JOBS:-1} -v
+	DESTDIR=$PKG ninja -C build install
+
 	install -m 0644 -Dt $PKG/etc $SRC/rejmerge.conf
 }
