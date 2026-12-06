@@ -4,8 +4,9 @@
 name=mlocate
 version=0.26
 release=1
-source="https://releases.pagure.org/$name/$name-$version.tar.xz
-	cron.mlocate updatedb.conf"
+source="https://dev.alpinelinux.org/archive/$name/$name-$version.tar.xz
+	cron.mlocate
+	updatedb.conf"
 
 build() {
 	mkdir build; cd build
