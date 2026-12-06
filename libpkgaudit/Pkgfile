@@ -1,9 +1,9 @@
 # Description: Library for package integrity audits
 # URL:         https://github.com/zeppe-lin/libpkgaudit
-# Depends on:  libpkgcore
+# Depends on:  libpkgcore scdoc
 
 name=libpkgaudit
-version=1.0-293af97
+version=2.0.0-4bbcc7b
 release=1
 source=https://github.com/zeppe-lin/$name/archive/${version#*-}/$name-$version.tar.gz
 
@@ -11,11 +11,13 @@ build() {
 	for x in static shared; do
 		meson setup build-$x $name-* \
 			--prefix=/usr \
+			--libdir=lib \
 			--buildtype=plain \
-			--wrap-mode=nodownload \
+			--wrap-mode=nofallback \
+			-D b_ndebug=true \
 			-D default_library=$x \
 			-D link_mode=$x \
-			-D manpages=true \
+			-D manpages=true
 
 		ninja -C build-$x -j ${JOBS:-1} -v
 		DESTDIR=$PKG ninja -C build-$x install
