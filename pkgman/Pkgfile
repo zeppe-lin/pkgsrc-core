@@ -3,7 +3,7 @@
 # Depends on:  libpkgcore scdoc
 
 name=pkgman
-version=6.3-c60a666
+version=6.3.2-e335f75
 release=1
 source="https://github.com/zeppe-lin/$name/archive/${version#*-}/$name-$version.tar.gz
 	pkgman.conf"
@@ -14,17 +14,18 @@ build() {
 
 	meson setup build $name-* \
 		--prefix=/usr \
+		--libdir=lib \
 		--sysconfdir=/etc \
 		--sharedstatedir=/var/lib \
 		--bindir=bin \
 		--sbindir=sbin \
 		--buildtype=plain \
-		--wrap-mode=nodownload \
+		--wrap-mode=nofallback \
 		-D b_ndebug=true \
 		-D link_mode=static \
 		-D manpages=true \
 		-D bashcomp=true \
-		-D vimfiles=true \
+		-D vimfiles=true
 
 	ninja -C build -j ${JOBS:-1} -v
 	DESTDIR=$PKG ninja -C build install
